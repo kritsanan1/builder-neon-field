@@ -1,4 +1,10 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Construction, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -9,7 +15,11 @@ interface PlaceholderPageProps {
   feature: string;
 }
 
-export default function PlaceholderPage({ title, description, feature }: PlaceholderPageProps) {
+export default function PlaceholderPage({
+  title,
+  description,
+  feature,
+}: PlaceholderPageProps) {
   return (
     <div className="space-y-8">
       <div className="flex items-center gap-4">
@@ -34,10 +44,13 @@ export default function PlaceholderPage({ title, description, feature }: Placeho
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              The <strong>{feature}</strong> feature is coming soon! This page will include comprehensive tools for managing your social media {feature.toLowerCase()}.
+              The <strong>{feature}</strong> feature is coming soon! This page
+              will include comprehensive tools for managing your social media{" "}
+              {feature.toLowerCase()}.
             </p>
             <p className="text-sm text-muted-foreground">
-              Continue prompting to have us build out this page with full functionality.
+              Continue prompting to have us build out this page with full
+              functionality.
             </p>
             <Button asChild>
               <Link to="/">Return to Dashboard</Link>

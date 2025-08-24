@@ -1,15 +1,15 @@
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { 
-  LayoutDashboard, 
-  Calendar, 
-  MessageSquare, 
+import {
+  LayoutDashboard,
+  Calendar,
+  MessageSquare,
   MessageCircle,
   Upload,
   Settings,
   BarChart3,
-  Zap
+  Zap,
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
@@ -18,38 +18,38 @@ const sidebarItems = [
     title: "Dashboard",
     icon: LayoutDashboard,
     href: "/",
-    description: "Overview and analytics"
+    description: "Overview and analytics",
   },
   {
     title: "Content Calendar",
     icon: Calendar,
     href: "/calendar",
-    description: "Schedule your posts"
+    description: "Schedule your posts",
   },
   {
     title: "Social Messages",
     icon: MessageSquare,
     href: "/messages",
-    description: "DMs and mentions"
+    description: "DMs and mentions",
   },
   {
     title: "Social Comments",
     icon: MessageCircle,
     href: "/comments",
-    description: "Manage comments"
+    description: "Manage comments",
   },
   {
     title: "Upload Posts",
     icon: Upload,
     href: "/upload",
-    description: "Create new content"
+    description: "Create new content",
   },
   {
     title: "Analytics",
     icon: BarChart3,
     href: "/analytics",
-    description: "Performance insights"
-  }
+    description: "Performance insights",
+  },
 ];
 
 interface SidebarProps {
@@ -68,8 +68,12 @@ export function Sidebar({ className }: SidebarProps) {
               <Zap className="h-5 w-5 text-white" />
             </div>
             <div>
-              <h2 className="text-lg font-semibold tracking-tight">Airshare AI</h2>
-              <p className="text-xs text-muted-foreground">Social Media Manager</p>
+              <h2 className="text-lg font-semibold tracking-tight">
+                Airshare AI
+              </h2>
+              <p className="text-xs text-muted-foreground">
+                Social Media Manager
+              </p>
             </div>
           </div>
           <div className="space-y-1">
@@ -82,7 +86,7 @@ export function Sidebar({ className }: SidebarProps) {
                     variant={isActive ? "secondary" : "ghost"}
                     className={cn(
                       "w-full justify-start gap-3 h-12 px-4",
-                      isActive && "bg-secondary font-medium"
+                      isActive && "bg-secondary font-medium",
                     )}
                     asChild
                   >

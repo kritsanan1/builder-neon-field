@@ -1,4 +1,10 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -7,7 +13,7 @@ import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { 
+import {
   User,
   Bell,
   Shield,
@@ -25,46 +31,46 @@ import {
   Linkedin,
   Key,
   Globe,
-  Settings as SettingsIcon
+  Settings as SettingsIcon,
 } from "lucide-react";
 
 const connectedAccounts = [
   {
-    platform: 'instagram',
-    name: 'Instagram Business',
-    username: '@yourbusiness',
+    platform: "instagram",
+    name: "Instagram Business",
+    username: "@yourbusiness",
     connected: true,
     followers: 12500,
     icon: Instagram,
-    color: 'bg-gradient-to-r from-purple-500 to-pink-500'
+    color: "bg-gradient-to-r from-purple-500 to-pink-500",
   },
   {
-    platform: 'twitter',
-    name: 'Twitter',
-    username: '@yourbusiness',
+    platform: "twitter",
+    name: "Twitter",
+    username: "@yourbusiness",
     connected: true,
     followers: 8400,
     icon: Twitter,
-    color: 'bg-blue-500'
+    color: "bg-blue-500",
   },
   {
-    platform: 'facebook',
-    name: 'Facebook Page',
-    username: 'Your Business Page',
+    platform: "facebook",
+    name: "Facebook Page",
+    username: "Your Business Page",
     connected: false,
     followers: 0,
     icon: Facebook,
-    color: 'bg-blue-600'
+    color: "bg-blue-600",
   },
   {
-    platform: 'linkedin',
-    name: 'LinkedIn Company',
-    username: 'Your Business',
+    platform: "linkedin",
+    name: "LinkedIn Company",
+    username: "Your Business",
     connected: true,
     followers: 2100,
     icon: Linkedin,
-    color: 'bg-blue-700'
-  }
+    color: "bg-blue-700",
+  },
 ];
 
 export default function Settings() {
@@ -143,7 +149,11 @@ export default function Settings() {
 
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
-                <Input id="email" type="email" defaultValue="your.email@company.com" />
+                <Input
+                  id="email"
+                  type="email"
+                  defaultValue="your.email@company.com"
+                />
               </div>
 
               <div className="space-y-2">
@@ -167,21 +177,29 @@ export default function Settings() {
             <CardHeader>
               <CardTitle>Connected Accounts</CardTitle>
               <CardDescription>
-                Manage your connected social media accounts and API integrations.
+                Manage your connected social media accounts and API
+                integrations.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {connectedAccounts.map((account) => {
                 const Icon = account.icon;
                 return (
-                  <div key={account.platform} className="flex items-center justify-between p-4 border rounded-lg">
+                  <div
+                    key={account.platform}
+                    className="flex items-center justify-between p-4 border rounded-lg"
+                  >
                     <div className="flex items-center gap-4">
-                      <div className={`w-12 h-12 rounded-lg ${account.color} flex items-center justify-center`}>
+                      <div
+                        className={`w-12 h-12 rounded-lg ${account.color} flex items-center justify-center`}
+                      >
                         <Icon className="h-6 w-6 text-white" />
                       </div>
                       <div>
                         <h4 className="font-medium">{account.name}</h4>
-                        <p className="text-sm text-muted-foreground">{account.username}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {account.username}
+                        </p>
                         {account.connected && (
                           <p className="text-xs text-muted-foreground">
                             {account.followers.toLocaleString()} followers
@@ -224,9 +242,9 @@ export default function Settings() {
               <div className="space-y-2">
                 <Label htmlFor="airshareKey">Airshare API Key</Label>
                 <div className="flex gap-2">
-                  <Input 
-                    id="airshareKey" 
-                    type="password" 
+                  <Input
+                    id="airshareKey"
+                    type="password"
                     defaultValue="sk-airshare-••••••••••••••••"
                     className="font-mono"
                   />
@@ -238,8 +256,8 @@ export default function Settings() {
 
               <div className="space-y-2">
                 <Label htmlFor="webhookUrl">Webhook URL</Label>
-                <Input 
-                  id="webhookUrl" 
+                <Input
+                  id="webhookUrl"
                   defaultValue="https://your-app.com/webhooks/airshare"
                 />
               </div>
@@ -275,21 +293,27 @@ export default function Settings() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-medium">New Comments</p>
-                      <p className="text-sm text-muted-foreground">Get notified when someone comments on your posts</p>
+                      <p className="text-sm text-muted-foreground">
+                        Get notified when someone comments on your posts
+                      </p>
                     </div>
                     <Switch defaultChecked />
                   </div>
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-medium">Direct Messages</p>
-                      <p className="text-sm text-muted-foreground">Get notified about new DMs and mentions</p>
+                      <p className="text-sm text-muted-foreground">
+                        Get notified about new DMs and mentions
+                      </p>
                     </div>
                     <Switch defaultChecked />
                   </div>
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-medium">Weekly Reports</p>
-                      <p className="text-sm text-muted-foreground">Receive weekly performance summaries</p>
+                      <p className="text-sm text-muted-foreground">
+                        Receive weekly performance summaries
+                      </p>
                     </div>
                     <Switch defaultChecked />
                   </div>
@@ -304,14 +328,18 @@ export default function Settings() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-medium">Urgent Comments</p>
-                      <p className="text-sm text-muted-foreground">Negative sentiment or high-priority comments</p>
+                      <p className="text-sm text-muted-foreground">
+                        Negative sentiment or high-priority comments
+                      </p>
                     </div>
                     <Switch defaultChecked />
                   </div>
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-medium">Publishing Failures</p>
-                      <p className="text-sm text-muted-foreground">When scheduled posts fail to publish</p>
+                      <p className="text-sm text-muted-foreground">
+                        When scheduled posts fail to publish
+                      </p>
                     </div>
                     <Switch defaultChecked />
                   </div>
@@ -349,7 +377,9 @@ export default function Settings() {
                     </Avatar>
                     <div>
                       <p className="font-medium">กฤษนันทน์ นำแปง</p>
-                      <p className="text-sm text-muted-foreground">your.email@company.com</p>
+                      <p className="text-sm text-muted-foreground">
+                        your.email@company.com
+                      </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
@@ -364,7 +394,9 @@ export default function Settings() {
                     </Avatar>
                     <div>
                       <p className="font-medium">AI Assistant</p>
-                      <p className="text-sm text-muted-foreground">Automated content moderation</p>
+                      <p className="text-sm text-muted-foreground">
+                        Automated content moderation
+                      </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
@@ -390,7 +422,9 @@ export default function Settings() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-lg font-semibold">Pro Plan</h3>
-                    <p className="text-muted-foreground">Perfect for growing businesses</p>
+                    <p className="text-muted-foreground">
+                      Perfect for growing businesses
+                    </p>
                   </div>
                   <div className="text-right">
                     <p className="text-2xl font-bold">$49</p>
@@ -435,9 +469,13 @@ export default function Settings() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="font-medium">Two-Factor Authentication</p>
-                    <p className="text-sm text-muted-foreground">Add an extra layer of security to your account</p>
+                    <p className="text-sm text-muted-foreground">
+                      Add an extra layer of security to your account
+                    </p>
                   </div>
-                  <Button variant="outline" size="sm">Enable 2FA</Button>
+                  <Button variant="outline" size="sm">
+                    Enable 2FA
+                  </Button>
                 </div>
 
                 <Separator />
@@ -445,9 +483,13 @@ export default function Settings() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="font-medium">Password</p>
-                    <p className="text-sm text-muted-foreground">Last updated 30 days ago</p>
+                    <p className="text-sm text-muted-foreground">
+                      Last updated 30 days ago
+                    </p>
                   </div>
-                  <Button variant="outline" size="sm">Change Password</Button>
+                  <Button variant="outline" size="sm">
+                    Change Password
+                  </Button>
                 </div>
 
                 <Separator />
@@ -473,8 +515,12 @@ export default function Settings() {
                   <div className="border border-red-200 rounded-lg p-4 bg-red-50">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="font-medium text-red-800">Delete Account</p>
-                        <p className="text-sm text-red-600">This action cannot be undone</p>
+                        <p className="font-medium text-red-800">
+                          Delete Account
+                        </p>
+                        <p className="text-sm text-red-600">
+                          This action cannot be undone
+                        </p>
                       </div>
                       <Button variant="destructive" size="sm" className="gap-2">
                         <Trash2 className="h-4 w-4" />

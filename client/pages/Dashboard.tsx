@@ -1,16 +1,22 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { 
-  TrendingUp, 
-  Users, 
-  MessageSquare, 
+import {
+  TrendingUp,
+  Users,
+  MessageSquare,
   Calendar,
   Instagram,
   Twitter,
   Facebook,
   Linkedin,
-  Activity
+  Activity,
 } from "lucide-react";
 
 const platformIcons = {
@@ -26,38 +32,62 @@ const mockMetrics = {
   totalFollowers: 8340,
   monthlyGrowth: 12.5,
   platformStats: [
-    { platform: 'instagram', followers: 3200, posts: 18, engagement: 8450, growth: 15.2 },
-    { platform: 'twitter', followers: 2800, posts: 12, engagement: 4200, growth: 8.1 },
-    { platform: 'facebook', followers: 1640, posts: 8, engagement: 2100, growth: 5.3 },
-    { platform: 'linkedin', followers: 700, posts: 4, engagement: 670, growth: 22.1 },
-  ]
+    {
+      platform: "instagram",
+      followers: 3200,
+      posts: 18,
+      engagement: 8450,
+      growth: 15.2,
+    },
+    {
+      platform: "twitter",
+      followers: 2800,
+      posts: 12,
+      engagement: 4200,
+      growth: 8.1,
+    },
+    {
+      platform: "facebook",
+      followers: 1640,
+      posts: 8,
+      engagement: 2100,
+      growth: 5.3,
+    },
+    {
+      platform: "linkedin",
+      followers: 700,
+      posts: 4,
+      engagement: 670,
+      growth: 22.1,
+    },
+  ],
 };
 
 const recentPosts = [
   {
-    id: '1',
-    title: 'Summer Collection Launch',
-    platform: 'instagram',
+    id: "1",
+    title: "Summer Collection Launch",
+    platform: "instagram",
     engagement: 234,
-    time: '2 hours ago',
-    status: 'published'
+    time: "2 hours ago",
+    status: "published",
   },
   {
-    id: '2', 
-    title: 'AI Marketing Tips Thread',
-    platform: 'twitter',
+    id: "2",
+    title: "AI Marketing Tips Thread",
+    platform: "twitter",
     engagement: 89,
-    time: '4 hours ago',
-    status: 'published'
+    time: "4 hours ago",
+    status: "published",
   },
   {
-    id: '3',
-    title: 'Product Demo Video',
-    platform: 'facebook',
+    id: "3",
+    title: "Product Demo Video",
+    platform: "facebook",
     engagement: 156,
-    time: '6 hours ago',
-    status: 'published'
-  }
+    time: "6 hours ago",
+    status: "published",
+  },
 ];
 
 export default function Dashboard() {
@@ -79,19 +109,21 @@ export default function Dashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{mockMetrics.totalPosts}</div>
-            <p className="text-xs text-muted-foreground">
-              +4 from last week
-            </p>
+            <p className="text-xs text-muted-foreground">+4 from last week</p>
           </CardContent>
         </Card>
-        
+
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Engagement</CardTitle>
+            <CardTitle className="text-sm font-medium">
+              Total Engagement
+            </CardTitle>
             <Activity className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{mockMetrics.totalEngagement.toLocaleString()}</div>
+            <div className="text-2xl font-bold">
+              {mockMetrics.totalEngagement.toLocaleString()}
+            </div>
             <p className="text-xs text-muted-foreground">
               +18% from last month
             </p>
@@ -100,11 +132,15 @@ export default function Dashboard() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Followers</CardTitle>
+            <CardTitle className="text-sm font-medium">
+              Total Followers
+            </CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{mockMetrics.totalFollowers.toLocaleString()}</div>
+            <div className="text-2xl font-bold">
+              {mockMetrics.totalFollowers.toLocaleString()}
+            </div>
             <p className="text-xs text-muted-foreground">
               +{mockMetrics.monthlyGrowth}% this month
             </p>
@@ -117,10 +153,10 @@ export default function Dashboard() {
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{mockMetrics.monthlyGrowth}%</div>
-            <p className="text-xs text-muted-foreground">
-              Monthly average
-            </p>
+            <div className="text-2xl font-bold">
+              {mockMetrics.monthlyGrowth}%
+            </div>
+            <p className="text-xs text-muted-foreground">Monthly average</p>
           </CardContent>
         </Card>
       </div>
@@ -136,9 +172,13 @@ export default function Dashboard() {
           </CardHeader>
           <CardContent className="space-y-4">
             {mockMetrics.platformStats.map((stat) => {
-              const Icon = platformIcons[stat.platform as keyof typeof platformIcons];
+              const Icon =
+                platformIcons[stat.platform as keyof typeof platformIcons];
               return (
-                <div key={stat.platform} className="flex items-center justify-between p-3 rounded-lg border">
+                <div
+                  key={stat.platform}
+                  className="flex items-center justify-between p-3 rounded-lg border"
+                >
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
                       <Icon className="h-5 w-5 text-white" />
@@ -168,15 +208,17 @@ export default function Dashboard() {
         <Card className="lg:col-span-1">
           <CardHeader>
             <CardTitle>Recent Posts</CardTitle>
-            <CardDescription>
-              Your latest published content
-            </CardDescription>
+            <CardDescription>Your latest published content</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {recentPosts.map((post) => {
-              const Icon = platformIcons[post.platform as keyof typeof platformIcons];
+              const Icon =
+                platformIcons[post.platform as keyof typeof platformIcons];
               return (
-                <div key={post.id} className="flex items-center justify-between p-3 rounded-lg border">
+                <div
+                  key={post.id}
+                  className="flex items-center justify-between p-3 rounded-lg border"
+                >
                   <div className="flex items-center gap-3">
                     <Avatar className="h-8 w-8">
                       <AvatarFallback>
@@ -190,9 +232,7 @@ export default function Dashboard() {
                       </p>
                     </div>
                   </div>
-                  <Badge variant="secondary">
-                    {post.status}
-                  </Badge>
+                  <Badge variant="secondary">{post.status}</Badge>
                 </div>
               );
             })}

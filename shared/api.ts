@@ -4,7 +4,12 @@
  */
 
 // Social Media Platforms
-export type SocialPlatform = 'instagram' | 'twitter' | 'facebook' | 'linkedin' | 'tiktok';
+export type SocialPlatform =
+  | "instagram"
+  | "twitter"
+  | "facebook"
+  | "linkedin"
+  | "tiktok";
 
 // Dashboard Types
 export interface DashboardMetrics {
@@ -29,7 +34,7 @@ export interface SocialPost {
   title: string;
   content: string;
   platforms: SocialPlatform[];
-  status: 'draft' | 'scheduled' | 'published' | 'failed';
+  status: "draft" | "scheduled" | "published" | "failed";
   scheduledFor?: string;
   publishedAt?: string;
   mediaUrls: string[];
@@ -55,7 +60,7 @@ export interface SocialMessage {
   content: string;
   timestamp: string;
   isRead: boolean;
-  type: 'dm' | 'mention' | 'comment_reply';
+  type: "dm" | "mention" | "comment_reply";
 }
 
 // Comment Types
@@ -69,7 +74,7 @@ export interface SocialComment {
   timestamp: string;
   likes: number;
   replies: number;
-  sentiment: 'positive' | 'negative' | 'neutral';
+  sentiment: "positive" | "negative" | "neutral";
   isReplied: boolean;
 }
 
@@ -80,8 +85,8 @@ export interface CalendarEvent {
   date: string;
   time: string;
   platforms: SocialPlatform[];
-  type: 'post' | 'story' | 'reel' | 'campaign';
-  status: 'scheduled' | 'published' | 'failed';
+  type: "post" | "story" | "reel" | "campaign";
+  status: "scheduled" | "published" | "failed";
 }
 
 // API Response Types

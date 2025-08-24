@@ -1,4 +1,10 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
@@ -6,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Checkbox } from "@/components/ui/checkbox";
-import { 
+import {
   Upload,
   Image as ImageIcon,
   Video,
@@ -19,29 +25,36 @@ import {
   Facebook,
   Linkedin,
   Sparkles,
-  Send
+  Send,
 } from "lucide-react";
 import { useState } from "react";
 
 const platforms = [
-  { id: 'instagram', name: 'Instagram', icon: Instagram, color: 'bg-gradient-to-r from-purple-500 to-pink-500' },
-  { id: 'twitter', name: 'Twitter', icon: Twitter, color: 'bg-blue-500' },
-  { id: 'facebook', name: 'Facebook', icon: Facebook, color: 'bg-blue-600' },
-  { id: 'linkedin', name: 'LinkedIn', icon: Linkedin, color: 'bg-blue-700' },
+  {
+    id: "instagram",
+    name: "Instagram",
+    icon: Instagram,
+    color: "bg-gradient-to-r from-purple-500 to-pink-500",
+  },
+  { id: "twitter", name: "Twitter", icon: Twitter, color: "bg-blue-500" },
+  { id: "facebook", name: "Facebook", icon: Facebook, color: "bg-blue-600" },
+  { id: "linkedin", name: "LinkedIn", icon: Linkedin, color: "bg-blue-700" },
 ];
 
 export default function UploadPosts() {
-  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>(['instagram']);
-  const [content, setContent] = useState('');
+  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([
+    "instagram",
+  ]);
+  const [content, setContent] = useState("");
   const [isScheduled, setIsScheduled] = useState(false);
-  const [hashtags, setHashtags] = useState('');
-  const [mentions, setMentions] = useState('');
+  const [hashtags, setHashtags] = useState("");
+  const [mentions, setMentions] = useState("");
 
   const handlePlatformToggle = (platformId: string) => {
-    setSelectedPlatforms(prev => 
-      prev.includes(platformId) 
-        ? prev.filter(id => id !== platformId)
-        : [...prev, platformId]
+    setSelectedPlatforms((prev) =>
+      prev.includes(platformId)
+        ? prev.filter((id) => id !== platformId)
+        : [...prev, platformId],
     );
   };
 
@@ -54,7 +67,8 @@ export default function UploadPosts() {
         <div>
           <h1 className="text-3xl font-bold">Upload Posts</h1>
           <p className="text-muted-foreground mt-2">
-            Create and schedule your social media content across multiple platforms.
+            Create and schedule your social media content across multiple
+            platforms.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -89,7 +103,9 @@ export default function UploadPosts() {
                 />
                 <div className="flex justify-between items-center text-sm text-muted-foreground">
                   <span>Characters: {contentLength}</span>
-                  <span className={contentLength > maxLength ? 'text-red-500' : ''}>
+                  <span
+                    className={contentLength > maxLength ? "text-red-500" : ""}
+                  >
                     Max: {maxLength}
                   </span>
                 </div>
@@ -161,14 +177,14 @@ export default function UploadPosts() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center space-x-2">
-                <Switch 
-                  id="schedule" 
+                <Switch
+                  id="schedule"
                   checked={isScheduled}
                   onCheckedChange={setIsScheduled}
                 />
                 <Label htmlFor="schedule">Schedule for later</Label>
               </div>
-              
+
               {isScheduled && (
                 <div className="grid gap-4 md:grid-cols-2">
                   <div className="space-y-2">
@@ -176,15 +192,12 @@ export default function UploadPosts() {
                     <Input
                       id="date"
                       type="date"
-                      min={new Date().toISOString().split('T')[0]}
+                      min={new Date().toISOString().split("T")[0]}
                     />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="time">Time</Label>
-                    <Input
-                      id="time"
-                      type="time"
-                    />
+                    <Input id="time" type="time" />
                   </div>
                 </div>
               )}
@@ -206,19 +219,24 @@ export default function UploadPosts() {
               {platforms.map((platform) => {
                 const Icon = platform.icon;
                 const isSelected = selectedPlatforms.includes(platform.id);
-                
+
                 return (
-                  <div key={platform.id} className="flex items-center space-x-3">
+                  <div
+                    key={platform.id}
+                    className="flex items-center space-x-3"
+                  >
                     <Checkbox
                       id={platform.id}
                       checked={isSelected}
                       onCheckedChange={() => handlePlatformToggle(platform.id)}
                     />
-                    <Label 
+                    <Label
                       htmlFor={platform.id}
                       className="flex items-center gap-3 cursor-pointer flex-1"
                     >
-                      <div className={`w-8 h-8 rounded-lg ${platform.color} flex items-center justify-center`}>
+                      <div
+                        className={`w-8 h-8 rounded-lg ${platform.color} flex items-center justify-center`}
+                      >
                         <Icon className="h-4 w-4 text-white" />
                       </div>
                       <span>{platform.name}</span>
@@ -233,9 +251,7 @@ export default function UploadPosts() {
           <Card>
             <CardHeader>
               <CardTitle>Preview</CardTitle>
-              <CardDescription>
-                How your post will appear
-              </CardDescription>
+              <CardDescription>How your post will appear</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="border rounded-lg p-4 bg-gray-50">
@@ -252,9 +268,7 @@ export default function UploadPosts() {
                   {content || "Your post content will appear here..."}
                 </p>
                 {hashtags && (
-                  <p className="text-sm text-blue-600 mt-2">
-                    {hashtags}
-                  </p>
+                  <p className="text-sm text-blue-600 mt-2">{hashtags}</p>
                 )}
               </div>
             </CardContent>
@@ -272,14 +286,20 @@ export default function UploadPosts() {
               <div className="space-y-2">
                 <h4 className="text-sm font-medium">Recommended Hashtags</h4>
                 <div className="flex flex-wrap gap-1">
-                  {['#SocialMedia', '#Marketing', '#AI', '#ContentCreator'].map((tag) => (
-                    <Badge key={tag} variant="secondary" className="text-xs cursor-pointer hover:bg-secondary/80">
-                      {tag}
-                    </Badge>
-                  ))}
+                  {["#SocialMedia", "#Marketing", "#AI", "#ContentCreator"].map(
+                    (tag) => (
+                      <Badge
+                        key={tag}
+                        variant="secondary"
+                        className="text-xs cursor-pointer hover:bg-secondary/80"
+                      >
+                        {tag}
+                      </Badge>
+                    ),
+                  )}
                 </div>
               </div>
-              
+
               <div className="space-y-2">
                 <h4 className="text-sm font-medium">Best Time to Post</h4>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -292,9 +312,12 @@ export default function UploadPosts() {
 
           {/* Actions */}
           <div className="space-y-2">
-            <Button className="w-full gap-2" disabled={!content.trim() || selectedPlatforms.length === 0}>
+            <Button
+              className="w-full gap-2"
+              disabled={!content.trim() || selectedPlatforms.length === 0}
+            >
               <Send className="h-4 w-4" />
-              {isScheduled ? 'Schedule Post' : 'Publish Now'}
+              {isScheduled ? "Schedule Post" : "Publish Now"}
             </Button>
             <Button variant="outline" className="w-full">
               Save as Draft
